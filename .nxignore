@@ -1,0 +1,2 @@
+# Symlink to AGENTS.md. Prettier refuses symlinks, so keep it out of nx format.
+/CLAUDE.md
