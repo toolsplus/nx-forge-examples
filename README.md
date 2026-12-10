@@ -16,7 +16,7 @@ This repository contains example [Nx Forge](https://github.com/toolsplus/nx-forg
 
 Each Forge app's `manifest.yml` references Custom UI and UI Kit projects by their project name in `resources[].path`. Nx Forge adds them to the project graph and copies their build output into the Forge app when packaging. See [the project graph docs](https://toolsplus.github.io/nx-forge/concepts/project-graph).
 
-The Forge apps use [manual packaging](https://toolsplus.github.io/nx-forge/guides/upgrading-to-v10): the `build` target writes a bundle with all npm dependencies to `dist/apps/<app>/functions`, and `forge deploy` uploads it as it is.
+The Forge apps use [manual packaging](https://toolsplus.github.io/nx-forge/guides/upgrading-to-v10): the `build` target writes a bundle with all npm dependencies to `dist/apps/<app>/functions`, and `forge deploy` uploads it as it is. The UI Kit resource uses the [manual bundling configuration](https://toolsplus.github.io/nx-forge/guides/migrating-ui-kit-projects) (`bundler: manual@2026`), so Forge ships the `ui-kit-app` build output as Nx built it.
 
 ## Tasks
 
@@ -31,7 +31,7 @@ Deploy a Forge app to the development environment with:
 npx nx deploy nx-forge-app-esbuild
 ```
 
-Start a tunnel, including dev servers for the Custom UI projects, with:
+Start a tunnel, including dev servers for the Custom UI and UI Kit projects, with:
 
 ```shell
 npx nx tunnel nx-forge-app-esbuild

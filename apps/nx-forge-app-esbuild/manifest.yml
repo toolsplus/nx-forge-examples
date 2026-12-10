@@ -22,6 +22,9 @@ resources:
       port: 4201
   - key: ui-kit
     path: ui-kit-app
+    bundler: manual@2026
+    tunnel:
+      port: 4203
   - key: modal-dialog
     path: modal-dialog
     tunnel:
