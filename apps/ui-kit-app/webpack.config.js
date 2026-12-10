@@ -10,6 +10,7 @@ module.exports = {
     clean: true,
   },
   devServer: {
+    // `nx tunnel` serves the app on the tunnel port from the Forge manifest.
     port: 4200,
   },
   plugins: [
@@ -17,12 +18,13 @@ module.exports = {
       target: 'web',
       compiler: 'babel',
       main: './src/main.tsx',
+      index: './src/index.html',
+      // Forge serves UI Kit resources under a path prefix: load scripts with relative paths.
+      baseHref: false,
       tsConfig: './tsconfig.app.json',
       assets: ['./src/assets'],
       outputPath: '../../dist/apps/ui-kit-app',
-      commonChunk: false,
-      runtimeChunk: false,
-      outputHashing: 'none',
+      outputHashing: process.env['NODE_ENV'] === 'production' ? 'all' : 'none',
       optimization: process.env['NODE_ENV'] === 'production',
     }),
   ],
