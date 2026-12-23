@@ -21,4 +21,4 @@ jobs:
       - run: npm ci
       - run: npx nx format:check
       # package checks that each Forge app bundle includes all its dependencies.
-      - run: npx nx affected -t lint test build package --parallel=3
+      - run: npx nx affected -t lint typecheck test build package --parallel=3

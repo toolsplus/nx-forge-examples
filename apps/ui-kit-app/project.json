@@ -1,9 +1,0 @@
-{
-  "name": "ui-kit-app",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/ui-kit-app/src",
-  "projectType": "application",
-  "tags": [],
-  "// targets": "to see all targets run: nx show project ui-kit-app --web",
-  "targets": {}
-}

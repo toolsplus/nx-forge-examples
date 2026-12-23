@@ -6,7 +6,7 @@ const { join } = require('path');
  */
 module.exports = {
   output: {
-    path: join(__dirname, '../../dist/apps/ui-kit-app'),
+    path: join(__dirname, 'dist'),
     clean: true,
   },
   devServer: {
@@ -23,7 +23,6 @@ module.exports = {
       baseHref: false,
       tsConfig: './tsconfig.app.json',
       assets: ['./src/assets'],
-      outputPath: '../../dist/apps/ui-kit-app',
       outputHashing: process.env['NODE_ENV'] === 'production' ? 'all' : 'none',
       optimization: process.env['NODE_ENV'] === 'production',
     }),
