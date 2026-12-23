@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/jira-global-page"
+    },
+    {
+      "path": "./apps/modal-dialog"
+    },
+    {
+      "path": "./apps/nx-forge-app-esbuild"
+    },
+    {
+      "path": "./apps/nx-forge-app-webpack"
+    },
+    {
+      "path": "./apps/ui-kit-app"
+    }
+  ]
+}

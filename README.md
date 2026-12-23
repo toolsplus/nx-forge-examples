@@ -4,6 +4,15 @@
 
 This repository contains example [Nx Forge](https://github.com/toolsplus/nx-forge) setups with different tooling.
 
+## Workspace layout
+
+This is a [TypeScript solution workspace](https://toolsplus.github.io/nx-forge/concepts/workspace-layout): each project is an npm workspace package, and TypeScript project references link the projects. The Nx configuration of a project is in the `nx` section of its `package.json`, and each project writes its build output to its own `dist` folder.
+
+- `nx.name` keeps the project names short. Without it, the package name (for example `@nx-forge-examples/ui-kit-app`) would be the project name.
+- npm dependencies are in the root `package.json`.
+- `npx nx sync` updates the project references in the `tsconfig` files.
+- The Webpack builds don't check types. Run `npx nx run-many -t typecheck` for that.
+
 ## Projects
 
 | Project                | Type                    | Description                                                                             |
@@ -16,7 +25,7 @@ This repository contains example [Nx Forge](https://github.com/toolsplus/nx-forg
 
 Each Forge app's `manifest.yml` references Custom UI and UI Kit projects by their project name in `resources[].path`. Nx Forge adds them to the project graph and copies their build output into the Forge app when packaging. See [the project graph docs](https://toolsplus.github.io/nx-forge/concepts/project-graph).
 
-The Forge apps use [manual packaging](https://toolsplus.github.io/nx-forge/guides/upgrading-to-v10): the `build` target writes a bundle with all npm dependencies to `dist/apps/<app>/functions`, and `forge deploy` uploads it as it is. The UI Kit resource uses the [manual bundling configuration](https://toolsplus.github.io/nx-forge/guides/migrating-ui-kit-projects) (`bundler: manual@2026`), so Forge ships the `ui-kit-app` build output as Nx built it.
+The Forge apps use [manual packaging](https://toolsplus.github.io/nx-forge/guides/upgrading-to-v10): the `build` target writes a bundle with all npm dependencies to `apps/<app>/dist/functions`, and `forge deploy` uploads it as it is. The UI Kit resource uses the [manual bundling configuration](https://toolsplus.github.io/nx-forge/guides/migrating-ui-kit-projects) (`bundler: manual@2026`), so Forge ships the `ui-kit-app` build output as Nx built it.
 
 ## Tasks
 

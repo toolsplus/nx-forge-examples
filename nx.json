@@ -4,7 +4,14 @@
     "build": {
       "cache": true,
       "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "json": "{workspaceRoot}/tsconfig.json",
+          "fields": ["extends", "files", "include"]
+        }
+      ]
     },
     "lint": {
       "cache": true
@@ -21,6 +28,10 @@
       "inputs": [
         "production",
         "^production",
+        {
+          "json": "{workspaceRoot}/tsconfig.json",
+          "fields": ["extends", "files", "include"]
+        },
         {
           "dependentTasksOutputFiles": "**/*",
           "transitive": true
@@ -90,6 +101,12 @@
       "options": {
         "typecheck": {
           "targetName": "typecheck"
+        },
+        "build": {
+          "targetName": "build",
+          "configName": "tsconfig.lib.json",
+          "buildDepsName": "build-deps",
+          "watchDepsName": "watch-deps"
         }
       }
     },

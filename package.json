@@ -26,7 +26,7 @@
     "@swc/helpers": "0.5.19",
     "@testing-library/dom": "10.4.0",
     "@testing-library/react": "16.3.0",
-    "@toolsplus/nx-forge": "10.1.0",
+    "@toolsplus/nx-forge": "10.2.1",
     "@types/jest": "30.0.0",
     "@types/node": "^24.0.0",
     "@types/react": "18.3.1",
@@ -47,7 +47,7 @@
     "nx": "24.1.1",
     "prettier": "^3.10.1",
     "react-refresh": "^0.17.0",
-    "ts-jest": "29.4.9",
+    "ts-jest": "29.4.15",
     "ts-node": "10.9.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
@@ -65,6 +65,9 @@
     "react-dom": "18.3.1",
     "tslib": "^2.3.0"
   },
+  "workspaces": [
+    "apps/*"
+  ],
   "overrides": {
     "react": "18.3.1",
     "react-dom": "18.3.1"

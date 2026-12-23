@@ -3,7 +3,8 @@
 # compiled output
 dist
 tmp
-/out-tsc
+out-tsc
+test-output
 
 # dependencies
 node_modules

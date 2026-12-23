@@ -1,0 +1,8 @@
+{
+  "name": "@nx-forge-examples/jira-global-page",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "jira-global-page"
+  }
+}

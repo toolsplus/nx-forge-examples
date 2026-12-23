@@ -1,0 +1,60 @@
+{
+  "name": "@nx-forge-examples/nx-forge-app-esbuild",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "nx-forge-app-esbuild",
+    "targets": {
+      "build": {
+        "executor": "@nx/esbuild:esbuild",
+        "outputs": [
+          "{options.outputPath}"
+        ],
+        "defaultConfiguration": "production",
+        "options": {
+          "platform": "node",
+          "outputPath": "apps/nx-forge-app-esbuild/dist/functions",
+          "format": [
+            "cjs"
+          ],
+          "bundle": true,
+          "main": "apps/nx-forge-app-esbuild/src/index.ts",
+          "tsConfig": "apps/nx-forge-app-esbuild/tsconfig.app.json",
+          "outputFileName": "index.js",
+          "assets": [
+            "apps/nx-forge-app-esbuild/src/assets"
+          ],
+          "generatePackageJson": false,
+          "declaration": false,
+          "esbuildOptions": {
+            "sourcemap": true,
+            "outExtension": {
+              ".js": ".js"
+            },
+            "define": {
+              "process.env.NODE_ENV": "\"production\""
+            }
+          },
+          "thirdParty": true
+        },
+        "configurations": {
+          "development": {},
+          "production": {}
+        }
+      },
+      "deploy": {
+        "configurations": {
+          "development": {
+            "manifestTransform": "$ ~> |app|{'licensing': {'enabled': false}}|"
+          },
+          "staging": {
+            "manifestTransform": "$ ~> |app|{'licensing': {'enabled': false}}|"
+          },
+          "production": {
+            "manifestTransform": "$ ~> |app|{'licensing': {'enabled': true}}|"
+          }
+        }
+      }
+    }
+  }
+}

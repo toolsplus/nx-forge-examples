@@ -1,9 +1,10 @@
 {
-  "compileOnSave": false,
   "compilerOptions": {
-    "rootDir": ".",
+    "composite": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "isolatedModules": true,
     "sourceMap": true,
-    "declaration": false,
     "moduleResolution": "bundler",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
@@ -13,8 +14,8 @@
     "lib": ["es2020", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
-    "paths": {},
-    "strict": true
-  },
-  "exclude": ["node_modules", "tmp"]
+    "strict": true,
+    "esModuleInterop": true,
+    "customConditions": ["@nx-forge-examples/source"]
+  }
 }
